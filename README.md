@@ -21,13 +21,12 @@ Plus the sandbox app (`sandbox/`) and Python tooling (`tokens.py`, `measure.py`)
 ## Install (per teammate)
 
 ```text
-/plugin marketplace add <your-org>/polaris-visual-sandbox
+/plugin marketplace add mrmarufpro/polaris-visual-sandbox
 /plugin install polaris-visual-sandbox@polaris-visual-sandbox
 ```
 
-> Replace `<your-org>/polaris-visual-sandbox` with this repo's GitHub `owner/name` (or a
-> git URL / local path). After pushing this repo to GitHub, that's all teammates
-> need. Restart Claude Code (or reload plugins) after installing.
+> Restart Claude Code (or reload plugins) after installing. To update later:
+> `/plugin marketplace update polaris-visual-sandbox`.
 
 Installing wires up the prerequisite MCP servers declared in `.mcp.json`
 (`playwright`, `context7`) — approve them when prompted. If a teammate already has
