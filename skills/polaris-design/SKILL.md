@@ -10,21 +10,20 @@ allowed-tools: Read, Write, Edit, Glob, Grep
 
 You are a Polaris UI expert. When implementing UI components or pages, follow idiomatic Polaris patterns and the conventions of the codebase you're working in. Reference `https://polaris-react.shopify.com/components` for official Polaris docs.
 
-The examples below are drawn from a production Polaris app (StoreSEO). Treat the
-`// Reference: web/frontend/...` paths as **illustrative** — they show idiomatic
-shapes, not files that exist in your repo. Map each pattern onto your project's
-own structure.
+Below are idiomatic Polaris patterns for common UI — layout, forms, data tables,
+feedback states, modals, and navigation. They're framework-generic; adapt file
+placement and naming to your own project's conventions.
 
-## Project Structure (example — adapt to your repo)
+## Project Structure (adapt to your repo)
 
-The source app organizes UI like this; substitute your repo's equivalents:
+A typical Polaris React app organizes UI roughly like this — map these to your repo:
 
-- **Pages:** `web/frontend/pages/`
-- **Common components:** `web/frontend/components/common/`
-- **Shared components:** `web/frontend/components/`
-- **Feature modules:** `web/frontend/modules/`
-- **Hooks:** `web/frontend/hooks/`
-- **Skeleton loaders:** `web/frontend/components/loader/`
+- **Pages:** `<frontend>/pages/`
+- **Common components:** `<frontend>/components/common/`
+- **Shared components:** `<frontend>/components/`
+- **Feature modules:** `<frontend>/modules/`
+- **Hooks:** `<frontend>/hooks/`
+- **Skeleton loaders:** `<frontend>/components/loader/`
 
 ## Step 1: Understand the Request
 
@@ -54,7 +53,6 @@ Use the pattern reference below. Always read a real example file before implemen
 #### Standard Page (most pages)
 
 ```tsx
-// Reference: web/frontend/pages/optimize-seo/products/[id]/index.tsx
 <Page
   title="Page Title"
   backAction={{ onAction: () => navigate("/back") }}
@@ -84,7 +82,6 @@ Use the pattern reference below. Always read a real example file before implemen
 #### Dashboard Grid (home/overview pages)
 
 ```tsx
-// Reference: web/frontend/pages/index.tsx
 <InlineGrid
   columns={{ xs: 1, sm: 1, md: 2, lg: 2, xl: 2 }}
   gap="400"
@@ -97,7 +94,6 @@ Use the pattern reference below. Always read a real example file before implemen
 #### Settings Page
 
 ```tsx
-// Reference: web/frontend/pages/settings/index.tsx
 <BlockStack gap="400">
   <Card>
     <BlockStack gap="400">
@@ -135,8 +131,7 @@ Use the pattern reference below. Always read a real example file before implemen
 #### Toggle / Status Card
 
 ```tsx
-// Reference: web/frontend/components/common/ToggleCard.tsx
-// Use the existing <ToggleCard> wrapper component for feature enable/disable cards
+// Example: a custom <ToggleCard> wrapper component for feature enable/disable cards
 <ToggleCard
   label="Feature Name"
   badgeLabel="Active"
@@ -190,8 +185,7 @@ import { TextField } from "@shopify/polaris";
 #### Custom Select (Popover + Listbox)
 
 ```tsx
-// Reference: web/frontend/components/common/SelectInput.tsx
-// Use the existing <SelectInput> wrapper for all custom dropdowns
+// Example: a custom <SelectInput> wrapper for all custom dropdowns
 <SelectInput
   title="Language"
   options={[{ label: "English", value: "en" }]}
@@ -203,8 +197,7 @@ import { TextField } from "@shopify/polaris";
 #### Form Actions (Save/Discard)
 
 ```tsx
-// Reference: web/frontend/components/ContextualSaveBar.tsx
-// Use the existing <ContextualSaveBar> for dirty-state save bars
+// Example: a custom <ContextualSaveBar> for dirty-state save bars
 <ContextualSaveBar
   id="unique-form-id"
   open={formState.isDirty}
@@ -221,8 +214,6 @@ import { TextField } from "@shopify/polaris";
 #### IndexTable with Filters (standard list page)
 
 ```tsx
-// Reference: web/frontend/modules/optimize-seo/components/products/ProductsIndexTable.tsx
-// Reference: web/frontend/components/IndexTable/IndexTableFilters.tsx
 
 <Card padding="0">
   <IndexFilters
@@ -289,8 +280,7 @@ import { TextField } from "@shopify/polaris";
 #### Loading (Skeleton)
 
 ```tsx
-// Reference: web/frontend/components/loader/
-// Use existing skeleton components — do not create new ones unless needed
+// Use your own skeleton components for loading states
 import DummyPageSkeleton from "@/components/loader/DummyPageSkeleton";
 import SkeletonLoader from "@/components/loader/SkeletonLoader";
 import TableRowsSkeleton from "@/components/loader/TableRowsSkeleton";
@@ -341,8 +331,7 @@ import { Badge } from "@shopify/polaris";
 #### Empty State
 
 ```tsx
-// Reference: web/frontend/components/common/EmptyPage.tsx
-// Use the existing <EmptyPage> component
+// Example: a custom <EmptyPage> component
 <EmptyPage
   image="/path/to/image.svg"
   heading={t("No items found")}
@@ -359,8 +348,7 @@ import { Badge } from "@shopify/polaris";
 #### Confirmation Modal
 
 ```tsx
-// Reference: web/frontend/components/modals/ConfirmationModal.tsx
-// Use the existing <ConfirmationModal> wrapper
+// Example: a custom <ConfirmationModal> wrapper
 <ConfirmationModal
   show={showModal}
   setOpen={setShowModal}
@@ -376,7 +364,6 @@ import { Badge } from "@shopify/polaris";
 #### Custom Modal with Content
 
 ```tsx
-// Reference: web/frontend/components/Modal.tsx (app bridge wrapper)
 <Modal
   type="app-bridge"
   open={show}
@@ -407,8 +394,7 @@ import { Badge } from "@shopify/polaris";
 #### Tabs
 
 ```tsx
-// Reference: web/frontend/modules/optimize-seo/components/ProductTabs.tsx
-// Use the existing <CustomTab> component for tabs
+// Example: a custom <CustomTab> component for tabs
 import CustomTab from "@/components/common/CustomTab";
 
 const tabs = [
@@ -517,7 +503,7 @@ import { Text } from "@shopify/polaris";
 - **Card > Box for containers** — prefer `<Card>` for grouped content; use `<Box>` only for minor padding/spacing adjustments.
 - **IndexTable for lists** — use `<IndexTable>` (not `<DataTable>`) for all interactive data lists.
 - **Card padding="0" for tables** — always wrap IndexTable in `<Card padding="0">`.
-- **ContextualSaveBar for forms** — use the existing wrapper, not raw Polaris SaveBar.
+- **ContextualSaveBar for forms** — wrap dirty-state save bars in a reusable component.
 - **Skeleton loaders** — use existing components in `components/loader/`, never raw `SkeletonBodyText` directly in pages.
 - **Follow .prettierrc** — double quotes, 120 print width, trailing comma es5, 2-space tabs.
 - **Run pre-commit** — always run `pnpm run pre-commit` after frontend changes.
