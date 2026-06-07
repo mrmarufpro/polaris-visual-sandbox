@@ -1,0 +1,20 @@
+{
+  "name": "polaris-sandbox",
+  "owner": {
+    "name": "Maruf Ahmed"
+  },
+  "metadata": {
+    "description": "Claude Code marketplace for the Polaris visual sandbox workflow."
+  },
+  "plugins": [
+    {
+      "name": "polaris-ui-sandbox",
+      "source": "./",
+      "description": "Pixel-exact Shopify Polaris UI from a screenshot/design, verified by measuring the reference and asserting the rendered DOM. Bundles polaris-ui-sandbox + polaris-design skills.",
+      "version": "1.0.0",
+      "author": { "name": "Maruf Ahmed" },
+      "license": "MIT",
+      "keywords": ["shopify", "polaris", "ui", "react", "visual-testing", "playwright"]
+    }
+  ]
+}

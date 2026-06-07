@@ -1,0 +1,14 @@
+{
+  "name": "polaris-ui-sandbox-app",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Build tooling for the Polaris visual sandbox. React + @shopify/polaris are resolved from the consuming project's node_modules at runtime — not installed here.",
+  "scripts": {
+    "dev": "vite --config vite.config.ts"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react-swc": "^3.8.1",
+    "vite": "^6.4.2"
+  }
+}
