@@ -1,5 +1,5 @@
 ---
-name: polaris-ui-sandbox
+name: polaris-visual-sandbox
 description: Use when converting a UI reference (screenshot/design) into Polaris React, matching a design pixel-for-pixel, or verifying built UI against a target. Triggers on "make it match", "exact match", "build this UI from this screenshot/design", or when a previous attempt was "close but not exact". Renders in an isolated sandbox at localhost:6090 that loads YOUR project's Polaris, measures the reference, and asserts the rendered DOM against those numbers via Playwright.
 argument-hint: "[path to UI reference image] [target file: the real component/page to apply the result to]"
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash, mcp__playwright__browser_navigate, mcp__playwright__browser_resize, mcp__playwright__browser_take_screenshot, mcp__playwright__browser_console_messages, mcp__playwright__browser_evaluate, mcp__playwright__browser_snapshot, mcp__playwright__browser_click, mcp__playwright__browser_hover, mcp__playwright__browser_type, mcp__playwright__browser_press_key, mcp__playwright__browser_select_option, mcp__playwright__browser_fill_form, mcp__playwright__browser_wait_for, mcp__context7__resolve-library-id, mcp__context7__query-docs
@@ -24,7 +24,7 @@ scaffolded into your repo.
 
 ## Conventions used below
 
-- `$S` = `${CLAUDE_PLUGIN_ROOT}/skills/polaris-ui-sandbox` (this skill's dir).
+- `$S` = `${CLAUDE_PLUGIN_ROOT}/skills/polaris-visual-sandbox` (this skill's dir).
   Scripts live at `$S/scripts/`.
 - **Run all commands from your project root** (the project whose Polaris you want
   to match). `start-sandbox.sh` and `tokens.py` both discover Polaris from there.
@@ -85,13 +85,13 @@ From your project root:
 ```
 
 (If `$S` isn't expanded in your shell, use the literal
-`"${CLAUDE_PLUGIN_ROOT}/skills/polaris-ui-sandbox/scripts/start-sandbox.sh"`.)
+`"${CLAUDE_PLUGIN_ROOT}/skills/polaris-visual-sandbox/scripts/start-sandbox.sh"`.)
 
 It prints one JSON line, e.g.:
 
 ```json
 {"type":"sandbox-started","url":"http://localhost:6090","port":6090,
- "slot_path":"/Users/you/.cache/polaris-ui-sandbox/Slot.tsx",
+ "slot_path":"/Users/you/.cache/polaris-visual-sandbox/Slot.tsx",
  "node_modules":"/path/to/project/web/frontend/node_modules",
  "polaris_styles":".../@shopify/polaris/build/esm/styles.css","polaris_version":"13.9.5"}
 ```

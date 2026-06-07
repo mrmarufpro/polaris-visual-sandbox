@@ -9,7 +9,7 @@
 
 set -u
 
-RUN_DIR="${POLARIS_SANDBOX_HOME:-${XDG_CACHE_HOME:-$HOME/.cache}/polaris-ui-sandbox}"
+RUN_DIR="${POLARIS_SANDBOX_HOME:-${XDG_CACHE_HOME:-$HOME/.cache}/polaris-visual-sandbox}"
 STATE_DIR="$RUN_DIR/.state"
 PID_FILE="$STATE_DIR/server.pid"
 RESET="false"

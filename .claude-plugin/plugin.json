@@ -1,5 +1,5 @@
 {
-  "name": "polaris-ui-sandbox",
+  "name": "polaris-visual-sandbox",
   "description": "Pixel-exact Shopify Polaris UI from a screenshot/design: an isolated sandbox that renders your project's own Polaris, measures the reference, and asserts the rendered DOM against those numbers via Playwright. Bundles the polaris-design authoring skill.",
   "version": "1.0.0",
   "author": {

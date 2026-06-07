@@ -1,8 +1,8 @@
 # Polaris Visual Sandbox (app source)
 
-This is the **source** of the isolated Vite app that the `polaris-ui-sandbox`
+This is the **source** of the isolated Vite app that the `polaris-visual-sandbox`
 skill drives. It is **not run from here** — `scripts/start-sandbox.sh` syncs these
-files into a stable cache dir (`~/.cache/polaris-ui-sandbox`), installs the build
+files into a stable cache dir (`~/.cache/polaris-visual-sandbox`), installs the build
 tooling there, and runs Vite from that cache dir so nothing is scaffolded into any
 project.
 

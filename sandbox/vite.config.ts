@@ -5,7 +5,7 @@ import { fileURLToPath } from "url";
 import { defineConfig } from "vite";
 
 // Standalone, dev-only Vite entry for the Polaris visual sandbox, shipped by the
-// polaris-ui-sandbox plugin and run from a stable cache dir — NOT from inside any
+// polaris-visual-sandbox plugin and run from a stable cache dir — NOT from inside any
 // project. It renders the CURRENT project's exact @shopify/polaris + React by
 // aliasing them to that project's node_modules (passed via SANDBOX_PROJECT_NM by
 // start-sandbox.sh), so the rendered DOM matches what the project ships. The build

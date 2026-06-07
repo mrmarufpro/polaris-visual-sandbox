@@ -1,6 +1,6 @@
 import { Card, EmptyState, Page } from "@shopify/polaris";
 
-// THE SLOT. The polaris-ui-sandbox skill overwrites this file (at the slot_path
+// THE SLOT. The polaris-visual-sandbox skill overwrites this file (at the slot_path
 // printed by start-sandbox.sh) with the Polaris JSX it is building, then
 // screenshots http://localhost:6090 to compare against a UI reference. Reset to
 // this placeholder with `stop-sandbox.sh --reset` (or copy Slot.placeholder.tsx).

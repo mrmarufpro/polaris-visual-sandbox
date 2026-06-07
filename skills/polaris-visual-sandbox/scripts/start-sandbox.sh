@@ -85,7 +85,7 @@ POLARIS_STYLES="$NODE_MODULES/@shopify/polaris/build/esm/styles.css"
 POLARIS_VERSION="$(node -p "require('$NODE_MODULES/@shopify/polaris/package.json').version" 2>/dev/null || echo unknown)"
 
 # Stable run dir, outside any project and surviving plugin updates.
-RUN_DIR="${POLARIS_SANDBOX_HOME:-${XDG_CACHE_HOME:-$HOME/.cache}/polaris-ui-sandbox}"
+RUN_DIR="${POLARIS_SANDBOX_HOME:-${XDG_CACHE_HOME:-$HOME/.cache}/polaris-visual-sandbox}"
 STATE_DIR="$RUN_DIR/.state"
 PID_FILE="$STATE_DIR/server.pid"
 LOG_FILE="$STATE_DIR/server.log"

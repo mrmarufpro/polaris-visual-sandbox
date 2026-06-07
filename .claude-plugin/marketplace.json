@@ -1,5 +1,5 @@
 {
-  "name": "polaris-sandbox",
+  "name": "polaris-visual-sandbox",
   "owner": {
     "name": "Maruf Ahmed"
   },
@@ -8,9 +8,9 @@
   },
   "plugins": [
     {
-      "name": "polaris-ui-sandbox",
+      "name": "polaris-visual-sandbox",
       "source": "./",
-      "description": "Pixel-exact Shopify Polaris UI from a screenshot/design, verified by measuring the reference and asserting the rendered DOM. Bundles polaris-ui-sandbox + polaris-design skills.",
+      "description": "Pixel-exact Shopify Polaris UI from a screenshot/design, verified by measuring the reference and asserting the rendered DOM. Bundles polaris-visual-sandbox + polaris-design skills.",
       "version": "1.0.0",
       "author": { "name": "Maruf Ahmed" },
       "license": "MIT",

@@ -13,7 +13,7 @@ actually ships. Nothing is scaffolded into your repo.
 
 | Skill | What it does |
 |---|---|
-| `polaris-ui-sandbox` | The strict **measure → build → assert → iterate → apply** loop. Boots the sandbox, drives Playwright, asserts the DOM. |
+| `polaris-visual-sandbox` | The strict **measure → build → assert → iterate → apply** loop. Boots the sandbox, drives Playwright, asserts the DOM. |
 | `polaris-design` | Idiomatic Polaris authoring patterns (layout, forms, tables, modals, feedback states). |
 
 Plus the sandbox app (`sandbox/`) and Python tooling (`tokens.py`, `measure.py`).
@@ -21,11 +21,11 @@ Plus the sandbox app (`sandbox/`) and Python tooling (`tokens.py`, `measure.py`)
 ## Install (per teammate)
 
 ```text
-/plugin marketplace add <your-org>/polaris-sandbox
-/plugin install polaris-ui-sandbox@polaris-sandbox
+/plugin marketplace add <your-org>/polaris-visual-sandbox
+/plugin install polaris-visual-sandbox@polaris-visual-sandbox
 ```
 
-> Replace `<your-org>/polaris-sandbox` with this repo's GitHub `owner/name` (or a
+> Replace `<your-org>/polaris-visual-sandbox` with this repo's GitHub `owner/name` (or a
 > git URL / local path). After pushing this repo to GitHub, that's all teammates
 > need. Restart Claude Code (or reload plugins) after installing.
 
@@ -49,18 +49,18 @@ From a Shopify Polaris project, ask Claude something like:
 
 > "Make this match exactly" + a screenshot, and the target file to apply it to.
 
-The `polaris-ui-sandbox` skill triggers and runs the loop. Under the hood it boots
+The `polaris-visual-sandbox` skill triggers and runs the loop. Under the hood it boots
 the sandbox from your project root:
 
 ```bash
-"${CLAUDE_PLUGIN_ROOT}/skills/polaris-ui-sandbox/scripts/start-sandbox.sh"
+"${CLAUDE_PLUGIN_ROOT}/skills/polaris-visual-sandbox/scripts/start-sandbox.sh"
 ```
 
 which prints connection info as JSON:
 
 ```json
 {"type":"sandbox-started","url":"http://localhost:6090","port":6090,
- "slot_path":"~/.cache/polaris-ui-sandbox/Slot.tsx",
+ "slot_path":"~/.cache/polaris-visual-sandbox/Slot.tsx",
  "node_modules":"<your project>/web/frontend/node_modules",
  "polaris_styles":".../@shopify/polaris/build/esm/styles.css","polaris_version":"13.9.5"}
 ```
@@ -70,7 +70,7 @@ the DOM with Playwright, iterates until exact, then applies the result to your r
 component/page. Stop + reset with:
 
 ```bash
-"${CLAUDE_PLUGIN_ROOT}/skills/polaris-ui-sandbox/scripts/stop-sandbox.sh" --reset
+"${CLAUDE_PLUGIN_ROOT}/skills/polaris-visual-sandbox/scripts/stop-sandbox.sh" --reset
 ```
 
 ### How it stays version-accurate
@@ -88,7 +88,7 @@ ships the build tooling — your project owns the components and tokens.
 - **Monorepos / unusual layouts:** if Polaris isn't auto-found, pass
   `--node-modules`. pnpm symlinked stores are handled.
 - **No write into your repo** until the final "apply to target" step — the sandbox
-  itself lives in `~/.cache/polaris-ui-sandbox`.
+  itself lives in `~/.cache/polaris-visual-sandbox`.
 
 ## Updating
 
@@ -102,7 +102,7 @@ the next plugin refresh).
 .claude-plugin/{marketplace.json, plugin.json}
 .mcp.json                         # playwright + context7
 skills/
-  polaris-ui-sandbox/{SKILL.md, polaris-reference.md, scripts/}
+  polaris-visual-sandbox/{SKILL.md, polaris-reference.md, scripts/}
   polaris-design/SKILL.md
 sandbox/                          # Vite app source (run from a cache dir, not here)
 ```
